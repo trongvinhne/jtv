@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>J&T Group Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CÔNG CỤ HỖ TRỢ SHIPPER</div>
+      <h1>J&T Group Assistant</h1>
+    </div>
+    <span class="local-pill">Lưu trên máy</span>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Lưu ý về kết nối J&T</strong>
+      <p>PWA không thể tự đọc dữ liệu bên trong ứng dụng J&T trên iPhone. Hãy nhập file Excel/CSV hoặc dán danh sách đã sao chép từ J&T. Công cụ không tự gửi SMS hay xác nhận đơn.</p>
+    </section>
+
+    <section class="stats">
+      <article><b id="totalGroups">0</b><span>Nhóm khách</span></article>
+      <article><b id="doneGroups">0</b><span>Hoàn tất</span></article>
+      <article><b id="pendingGroups">0</b><span>Còn lại</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>1. Nhập danh sách đơn</h2><p>Nhập CSV hoặc dán nội dung đã sao chép.</p></div>
+      </div>
+      <label class="file-button">Chọn file CSV
+        <input id="csvFile" type="file" accept=".csv,text/csv,.txt">
+      </label>
+      <textarea id="pasteData" rows="5" placeholder="Dán dữ liệu ở đây. Mỗi dòng một đơn, ví dụ:
+Nguyễn Văn A, JT123456789, PTWTJ017
+Nguyễn Văn A, JT123456790, PTWTJ017
+Trần Thị B, JT123456791, PTWTJ017"></textarea>
+      <div class="hint">Định dạng khuyến nghị: Tên khách, mã vận đơn, lý do (không bắt buộc). Có thể dùng dấu phẩy hoặc tab.</div>
+      <button id="importPaste" class="primary">Tạo nhóm từ nội dung dán</button>
+    </section>
+
+    <section class="panel">
+      <h2>2. Lý do mặc định</h2>
+      <select id="defaultReason">
+        <option value="PTWTJ017">PTWTJ017 – Địa chỉ không đúng (liên tỉnh)</option>
+        <option value="PTWTJ09">PTWTJ09 – Không liên lạc được khách hàng/khóa máy</option>
+        <option value="OTHER">Lý do khác – cần chọn trong J&T</option>
+      </select>
+      <p class="hint">Đây chỉ là nhãn tham khảo trong công cụ. Luôn đối chiếu nguyên nhân thực tế và lựa chọn đúng trong J&T.</p>
+    </section>
+
+    <section class="section-head list-head">
+      <div><h2>3. Nhóm khách cần xử lý</h2><p>Chọn một nhóm để xem các đơn thuộc nhóm đó.</p></div>
+      <button id="exportBtn" class="secondary small">Xuất CSV</button>
+    </section>
+    <div id="groups" class="groups empty">Chưa có dữ liệu. Hãy nhập danh sách đơn ở phía trên.</div>
+  </main>
+
+  <dialog id="groupDialog">
+    <div class="dialog-head">
+      <div><div class="eyebrow">CHI TIẾT NHÓM</div><h2 id="dialogName">Khách hàng</h2></div>
+      <button id="closeDialog" class="icon-button" aria-label="Đóng">×</button>
+    </div>
+    <div id="dialogMeta" class="hint"></div>
+    <div id="orderList" class="order-list"></div>
+    <label class="field-label" for="groupReason">Lý do mặc định của nhóm</label>
+    <select id="groupReason">
+      <option value="PTWTJ017">PTWTJ017 – Địa chỉ không đúng (liên tỉnh)</option>
+      <option value="PTWTJ09">PTWTJ09 – Không liên lạc được khách hàng/khóa máy</option>
+      <option value="OTHER">Lý do khác – cần chọn trong J&T</option>
+    </select>
+    <label class="field-label">Ảnh bằng chứng có sẵn</label>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <div id="photoNames" class="hint">Chưa chọn ảnh.</div>
+    <div class="checklist">
+      <label><input id="smsDone" type="checkbox"> Đã gửi SMS trong ứng dụng J&T</label>
+      <label><input id="confirmed" type="checkbox"> Đã xác nhận hoàn tất trong J&T</label>
+    </div>
+    <p class="hint">Ảnh chỉ được chọn để tham chiếu tại phiên này; bản mẫu không tự tải ảnh lên J&T.</p>
+    <button id="saveGroup" class="primary">Lưu tiến độ nhóm</button>
+    <button id="openJt" class="secondary">Mở J&T (nếu đã cài)</button>
+  </dialog>
+
+  <footer>J&T Group Assistant · Bản thử nghiệm chạy cục bộ trên iPhone</footer>
+  <script src="app.js"></script>
+</body>
+</html>
